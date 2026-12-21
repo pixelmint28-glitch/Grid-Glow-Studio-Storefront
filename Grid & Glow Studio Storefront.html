@@ -1,0 +1,1155 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Grid &amp; Glow Studio — Editable Canva Social Media Templates</title>
+
+  <!-- Google Fonts: Playfair Display (Editorial Serif) & Inter (Clean Sans-Serif) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Tailwind Custom Configuration -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: '#FAF8F5',
+            sand: '#F2EDE6',
+            charcoal: '#1A1A1A',
+            muted: '#5C5852',
+            sage: '#7A8B76',
+            'sage-light': '#E9EFE8',
+            terracotta: '#C17A5A',
+            'terracotta-light': '#F6EAE4',
+            gold: '#C4A265',
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+          boxShadow: {
+            soft: '0 10px 30px -10px rgba(26, 26, 26, 0.08)',
+            card: '0 4px 20px -2px rgba(26, 26, 26, 0.05)',
+            float: '0 20px 45px -15px rgba(26, 26, 26, 0.14)',
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Custom Styles for Editorial Polish & Animations -->
+  <style>
+    body {
+      background-color: #FAF8F5;
+      color: #1A1A1A;
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Subtle grain/editorial texture for mockup cards */
+    .mockup-grid-bg {
+      background-image: radial-gradient(rgba(26, 26, 26, 0.06) 1px, transparent 1px);
+      background-size: 16px 16px;
+    }
+
+    /* Smooth drawer & modal transitions */
+    .drawer-transition {
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .fade-in {
+      animation: fadeIn 0.3s ease-out forwards;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(-2deg); }
+      50% { transform: translateY(-8px) rotate(-1deg); }
+    }
+
+    @keyframes floatAlt {
+      0%, 100% { transform: translateY(0px) rotate(3deg); }
+      50% { transform: translateY(-10px) rotate(2deg); }
+    }
+
+    .animate-float-slow {
+      animation: floatSlow 6s ease-in-out infinite;
+    }
+
+    .animate-float-alt {
+      animation: floatAlt 7s ease-in-out infinite;
+    }
+
+    /* Hide scrollbar on horizontal filter pills */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-terracotta/20 selection:text-charcoal">
+
+  <!-- =========================================================
+       TOP ANNOUNCEMENT BAR
+  ========================================================== -->
+  <div class="bg-charcoal text-cream text-xs tracking-wide py-2.5 px-4 text-center">
+    <p>✨ New Launch Offer: Save 20% on the Complete Brand Starter Bundle — <span class="text-gold font-medium">Instant Canva Download</span></p>
+  </div>
+
+  <!-- =========================================================
+       1. STICKY NAVIGATION BAR
+  ========================================================== -->
+  <header class="sticky top-0 z-40 bg-cream/90 backdrop-blur-md border-b border-charcoal/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 sm:h-20">
+        <!-- Brand Logo -->
+        <a href="#" class="flex items-center gap-2.5 group">
+          <div class="w-9 h-9 rounded-lg bg-charcoal text-cream flex items-center justify-center shadow-sm group-hover:bg-terracotta transition-colors">
+            <!-- Minimalist Grid Icon -->
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <rect x="3" y="3" width="7" height="7" rx="1.5"></rect>
+              <rect x="14" y="3" width="7" height="7" rx="1.5"></rect>
+              <rect x="3" y="14" width="7" height="7" rx="1.5"></rect>
+              <path d="M14 17.5h7M17.5 14v7" stroke-linecap="round"></path>
+            </svg>
+          </div>
+          <div class="leading-tight">
+            <span class="font-serif text-lg sm:text-xl font-semibold tracking-tight text-charcoal block">Grid &amp; Glow Studio</span>
+            <span class="text-[10px] uppercase tracking-[0.2em] text-muted hidden sm:block">Canva Template Shop</span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-charcoal/80">
+          <a href="#templates" class="hover:text-terracotta transition-colors">Templates</a>
+          <a href="#templates" onclick="filterTemplates('Bundles')" class="hover:text-terracotta transition-colors">Bundles</a>
+          <a href="#how-it-works" class="hover:text-terracotta transition-colors">How It Works</a>
+          <a href="#custom-design" class="hover:text-terracotta transition-colors">Custom Design</a>
+          <a href="#faq" class="hover:text-terracotta transition-colors">FAQ</a>
+        </nav>
+
+        <!-- Actions: Cart Icon & Mobile Menu Button -->
+        <div class="flex items-center gap-3">
+          <button
+            id="cart-toggle-btn"
+            onclick="toggleCart(true)"
+            class="relative flex items-center gap-2 px-3.5 py-2 rounded-full border border-charcoal/15 bg-white hover:border-charcoal transition-all text-sm font-medium shadow-sm"
+            aria-label="Open Shopping Cart"
+          >
+            <svg class="w-4 h-4 text-charcoal" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path>
+            </svg>
+            <span class="hidden sm:inline">Cart</span>
+            <span id="cart-count-badge" class="inline-flex items-center justify-center w-5 h-5 text-[11px] font-semibold bg-terracotta text-white rounded-full">0</span>
+          </button>
+
+          <!-- Mobile Hamburger -->
+          <button
+            id="mobile-menu-btn"
+            onclick="toggleMobileMenu()"
+            class="md:hidden p-2 rounded-lg border border-charcoal/15 bg-white text-charcoal"
+            aria-label="Toggle Menu"
+          >
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Navigation -->
+    <div id="mobile-menu" class="hidden md:hidden border-t border-charcoal/10 bg-cream px-4 py-4 space-y-3 text-sm font-medium">
+      <a href="#templates" onclick="toggleMobileMenu()" class="block py-1.5 hover:text-terracotta">Templates</a>
+      <a href="#templates" onclick="filterTemplates('Bundles'); toggleMobileMenu();" class="block py-1.5 hover:text-terracotta">Bundles</a>
+      <a href="#how-it-works" onclick="toggleMobileMenu()" class="block py-1.5 hover:text-terracotta">How It Works</a>
+      <a href="#custom-design" onclick="toggleMobileMenu()" class="block py-1.5 hover:text-terracotta">Custom Design</a>
+      <a href="#faq" onclick="toggleMobileMenu()" class="block py-1.5 hover:text-terracotta">FAQ</a>
+    </div>
+  </header>
+
+  <!-- =========================================================
+       2. HERO SECTION
+  ========================================================== -->
+  <section class="relative overflow-hidden pt-12 pb-20 lg:pt-20 lg:pb-28">
+    <!-- Decorative background blobs -->
+    <div class="absolute top-0 right-0 -translate-y-12 translate-x-12 w-72 h-72 rounded-full bg-sage-light/80 blur-3xl -z-10"></div>
+    <div class="absolute bottom-0 left-0 translate-y-12 -translate-x-12 w-80 h-80 rounded-full bg-terracotta-light/70 blur-3xl -z-10"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+        <!-- Left Copy -->
+        <div class="lg:col-span-6 text-center lg:text-left">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-charcoal/10 text-xs font-medium text-muted mb-6 shadow-sm">
+            <span class="w-2 h-2 rounded-full bg-sage"></span>
+            Editable in Canva Free &amp; Pro • Instant Access
+          </div>
+
+          <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-semibold leading-[1.12] tracking-tight text-charcoal mb-6">
+            Scroll-Stopping Canva Templates for <span class="italic text-terracotta">Creators &amp; Brands</span>
+          </h1>
+
+          <p class="text-base sm:text-lg text-muted leading-relaxed max-w-xl mx-auto lg:mx-0 mb-8">
+            Effortless, editorial social media kits designed to save you hours every week. Swap your brand colors, fonts, and photos in minutes—no design software required.
+          </p>
+
+          <!-- CTAs -->
+          <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 mb-10">
+            <a href="#templates" class="w-full sm:w-auto px-8 py-4 rounded-full bg-charcoal text-cream font-medium text-sm tracking-wide hover:bg-terracotta transition-all shadow-soft text-center">
+              Shop Templates
+            </a>
+            <a href="#how-it-works" class="w-full sm:w-auto px-8 py-4 rounded-full bg-white border border-charcoal/20 text-charcoal font-medium text-sm tracking-wide hover:border-charcoal transition-all text-center">
+              How It Works
+            </a>
+          </div>
+
+          <!-- Trust Metrics -->
+          <div class="grid grid-cols-3 gap-4 max-w-md mx-auto lg:mx-0 pt-6 border-t border-charcoal/10">
+            <div>
+              <p class="font-serif text-2xl font-semibold text-charcoal">100%</p>
+              <p class="text-xs text-muted mt-0.5">Editable Layouts</p>
+            </div>
+            <div>
+              <p class="font-serif text-2xl font-semibold text-charcoal">250+</p>
+              <p class="text-xs text-muted mt-0.5">Slide Designs</p>
+            </div>
+            <div>
+              <p class="font-serif text-2xl font-semibold text-charcoal">Instant</p>
+              <p class="text-xs text-muted mt-0.5">PDF Link Delivery</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Stylish Floating Mockup Collage -->
+        <div class="lg:col-span-6 relative h-[420px] sm:h-[480px] flex items-center justify-center">
+          <!-- Back Card: Pinterest Pin Mockup -->
+          <div class="absolute right-4 sm:right-10 top-4 w-48 sm:w-56 aspect-[2/3] rounded-2xl bg-[#E9EFE8] border border-sage/30 shadow-float p-4 flex flex-col justify-between animate-float-alt">
+            <div class="flex items-center justify-between">
+              <span class="text-[9px] uppercase tracking-widest text-sage font-semibold">Pinterest Pin</span>
+              <span class="w-5 h-5 rounded-full bg-white/80 flex items-center justify-center text-[10px]">↗</span>
+            </div>
+            <div class="text-center my-auto">
+              <p class="text-[10px] uppercase tracking-[0.2em] text-charcoal/60 mb-2">Free Guide</p>
+              <h3 class="font-serif text-lg sm:text-xl leading-snug text-charcoal">5 Tips for a Cohesive Brand Feed</h3>
+              <div class="w-10 h-0.5 bg-sage mx-auto mt-3"></div>
+            </div>
+            <div class="bg-white/90 rounded-lg py-2 px-3 text-center text-[10px] font-medium text-charcoal">
+              Read the Guide
+            </div>
+          </div>
+
+          <!-- Center Main Card: Instagram Carousel Mockup -->
+          <div class="relative z-10 w-60 sm:w-72 aspect-[4/5] rounded-2xl bg-white border border-charcoal/10 shadow-float p-5 flex flex-col justify-between">
+            <div class="flex items-center justify-between border-b border-charcoal/10 pb-3">
+              <div class="flex items-center gap-2">
+                <div class="w-6 h-6 rounded-full bg-terracotta/20 text-terracotta flex items-center justify-center text-[10px] font-bold">G</div>
+                <span class="text-[11px] font-medium text-charcoal">@gridandglow</span>
+              </div>
+              <span class="text-[10px] px-2 py-0.5 rounded-full bg-sand text-muted">1 / 5</span>
+            </div>
+            <div class="py-4">
+              <p class="text-[10px] uppercase tracking-[0.25em] text-terracotta font-semibold mb-2">Carousel Kit</p>
+              <h2 class="font-serif text-2xl sm:text-3xl leading-[1.15] text-charcoal mb-3">
+                Stop Starting From a <span class="italic">Blank Screen.</span>
+              </h2>
+              <p class="text-xs text-muted leading-relaxed">
+                30 seamless educational slides ready to customize in Canva in under 10 minutes.
+              </p>
+            </div>
+            <div class="flex items-center justify-between pt-3 border-t border-charcoal/10 text-[10px] font-medium text-charcoal">
+              <span>Swipe to learn</span>
+              <span class="w-6 h-6 rounded-full bg-charcoal text-cream flex items-center justify-center">→</span>
+            </div>
+          </div>
+
+          <!-- Front Bottom-Left Card: Story Kit Mockup -->
+          <div class="absolute left-2 sm:left-8 bottom-4 z-20 w-40 sm:w-44 rounded-2xl bg-charcoal text-cream shadow-float p-4 animate-float-slow">
+            <div class="flex gap-1 mb-3">
+              <span class="h-0.5 flex-1 bg-cream rounded-full"></span>
+              <span class="h-0.5 flex-1 bg-cream/30 rounded-full"></span>
+              <span class="h-0.5 flex-1 bg-cream/30 rounded-full"></span>
+            </div>
+            <p class="text-[9px] uppercase tracking-[0.2em] text-gold mb-1">IG Story Template</p>
+            <p class="font-serif text-sm leading-snug mb-3">New template drop is officially live ✨</p>
+            <div class="bg-cream text-charcoal text-[10px] font-medium text-center py-1.5 rounded-full">
+              Tap to Shop
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       3. FILTERABLE TEMPLATE STOREFRONT GRID
+  ========================================================== -->
+  <section id="templates" class="py-16 lg:py-24 bg-sand/55 border-y border-charcoal/5">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Section Header -->
+      <div class="text-center max-w-2xl mx-auto mb-10">
+        <span class="text-xs uppercase tracking-[0.2em] text-terracotta font-semibold">The Collection</span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-charcoal mt-2 mb-4">Curated Canva Template Kits</h2>
+        <p class="text-sm sm:text-base text-muted">
+          Choose a standalone social media kit or save up to 40% with our all-in-one creator bundles.
+        </p>
+      </div>
+
+      <!-- Category Filter Pills -->
+      <div class="flex items-center justify-start sm:justify-center gap-2.5 overflow-x-auto no-scrollbar pb-2 mb-10" id="filter-pills">
+        <!-- Populated by JS -->
+      </div>
+
+      <!-- Product Grid -->
+      <div id="product-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+        <!-- Dynamically rendered via JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       4. HOW IT WORKS (3-STEP VISUAL SECTION)
+  ========================================================== -->
+  <section id="how-it-works" class="py-16 lg:py-24 bg-cream">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-14">
+        <span class="text-xs uppercase tracking-[0.2em] text-sage font-semibold">Simple Workflow</span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-charcoal mt-2 mb-4">How It Works</h2>
+        <p class="text-sm sm:text-base text-muted">From checkout to your first scroll-stopping post in three effortless steps.</p>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-8 relative">
+        <!-- Step 1 -->
+        <div class="bg-white rounded-2xl p-8 border border-charcoal/8 shadow-card text-center md:text-left relative">
+          <div class="w-12 h-12 rounded-xl bg-terracotta-light text-terracotta font-serif text-xl font-bold flex items-center justify-center mx-auto md:mx-0 mb-5">
+            01
+          </div>
+          <h3 class="font-serif text-xl font-semibold text-charcoal mb-2.5">Purchase &amp; Download PDF</h3>
+          <p class="text-sm text-muted leading-relaxed">
+            Complete your quick checkout and receive an instant Access PDF containing your direct Canva Template links—sent right away.
+          </p>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="bg-white rounded-2xl p-8 border border-charcoal/8 shadow-card text-center md:text-left relative">
+          <div class="w-12 h-12 rounded-xl bg-sage-light text-sage font-serif text-xl font-bold flex items-center justify-center mx-auto md:mx-0 mb-5">
+            02
+          </div>
+          <h3 class="font-serif text-xl font-semibold text-charcoal mb-2.5">Open Directly in Canva</h3>
+          <p class="text-sm text-muted leading-relaxed">
+            Click the link inside your PDF to make a private copy inside your Canva account. Works seamlessly on both <strong>Canva Free &amp; Pro</strong>.
+          </p>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="bg-white rounded-2xl p-8 border border-charcoal/8 shadow-card text-center md:text-left relative">
+          <div class="w-12 h-12 rounded-xl bg-sand text-charcoal font-serif text-xl font-bold flex items-center justify-center mx-auto md:mx-0 mb-5">
+            03
+          </div>
+          <h3 class="font-serif text-xl font-semibold text-charcoal mb-2.5">Customize &amp; Post</h3>
+          <p class="text-sm text-muted leading-relaxed">
+            Swap in your own text, brand palette, fonts, and imagery. Export in high resolution and publish consistently across your socials.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       5. CUSTOM DESIGN SERVICES BANNER
+  ========================================================== -->
+  <section id="custom-design" class="py-16 lg:py-24 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-7xl mx-auto rounded-3xl bg-charcoal text-cream p-8 sm:p-12 lg:p-16 relative overflow-hidden shadow-float">
+      <!-- Subtle decorative accent -->
+      <div class="absolute -right-16 -top-16 w-64 h-64 rounded-full bg-terracotta/25 blur-3xl"></div>
+      <div class="absolute -left-16 -bottom-16 w-64 h-64 rounded-full bg-sage/20 blur-3xl"></div>
+
+      <div class="relative z-10 grid lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-8">
+          <span class="inline-block text-xs uppercase tracking-[0.2em] text-gold font-semibold mb-3">Bespoke Studio</span>
+          <h2 class="font-serif text-3xl sm:text-4xl font-semibold leading-tight mb-4">
+            Need a Custom Social Media Kit Built Exclusively for Your Brand?
+          </h2>
+          <p class="text-sm sm:text-base text-cream/75 max-w-2xl leading-relaxed">
+            Our studio partners with coaches, e-commerce founders, and creative agencies to design one-of-a-kind Canva template suites tailored to your exact brand guidelines, voice, and marketing goals.
+          </p>
+        </div>
+        <div class="lg:col-span-4 flex lg:justify-end">
+          <button
+            onclick="toggleInquiryModal(true)"
+            class="w-full sm:w-auto px-8 py-4 rounded-full bg-cream text-charcoal font-medium text-sm hover:bg-gold hover:text-charcoal transition-all shadow-lg"
+          >
+            Inquire for Custom Design
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       6. FAQ SECTION
+  ========================================================== -->
+  <section id="faq" class="py-16 lg:py-20 bg-cream border-t border-charcoal/5">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-12">
+        <span class="text-xs uppercase tracking-[0.2em] text-terracotta font-semibold">Good to Know</span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-charcoal mt-2">Frequently Asked Questions</h2>
+      </div>
+
+      <div class="space-y-4">
+        <details class="group bg-white rounded-2xl border border-charcoal/10 p-5 shadow-sm">
+          <summary class="flex items-center justify-between cursor-pointer font-medium text-charcoal list-none">
+            <span>Do I need Canva Pro to use these templates?</span>
+            <span class="text-terracotta text-xl group-open:rotate-45 transition-transform">+</span>
+          </summary>
+          <p class="text-sm text-muted mt-3 leading-relaxed">
+            Not at all! Every template kit in Grid &amp; Glow Studio is built using free fonts and free elements so you can edit everything effortlessly on a free Canva account.
+          </p>
+        </details>
+
+        <details class="group bg-white rounded-2xl border border-charcoal/10 p-5 shadow-sm">
+          <summary class="flex items-center justify-between cursor-pointer font-medium text-charcoal list-none">
+            <span>How will I receive my templates after checkout?</span>
+            <span class="text-terracotta text-xl group-open:rotate-45 transition-transform">+</span>
+          </summary>
+          <p class="text-sm text-muted mt-3 leading-relaxed">
+            Immediately after purchase, you receive a downloadable PDF Access Guide containing direct Canva Template links. One click opens a fresh editable copy right inside your Canva workspace.
+          </p>
+        </details>
+
+        <details class="group bg-white rounded-2xl border border-charcoal/10 p-5 shadow-sm">
+          <summary class="flex items-center justify-between cursor-pointer font-medium text-charcoal list-none">
+            <span>Can I customize the colors, fonts, and photos?</span>
+            <span class="text-terracotta text-xl group-open:rotate-45 transition-transform">+</span>
+          </summary>
+          <p class="text-sm text-muted mt-3 leading-relaxed">
+            Yes, 100%! Every text box, color block, icon, and image frame is completely customizable so you can match your exact brand identity in minutes.
+          </p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       7. FOOTER
+  ========================================================== -->
+  <footer class="bg-charcoal text-cream pt-16 pb-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-cream/10">
+        <!-- Brand Info -->
+        <div class="lg:col-span-2">
+          <h3 class="font-serif text-2xl font-semibold mb-3">Grid &amp; Glow Studio</h3>
+          <p class="text-sm text-cream/70 max-w-sm leading-relaxed mb-5">
+            Minimalist, high-converting Canva social media templates crafted for modern creators, coaches, and aesthetic brands.
+          </p>
+          <div class="flex items-center gap-3">
+            <!-- Pinterest Link -->
+            <a href="https://pinterest.com" target="_blank" rel="noopener noreferrer" class="w-9 h-9 rounded-full bg-cream/10 hover:bg-terracotta flex items-center justify-center transition-colors" aria-label="Pinterest">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M12.017 2C6.486 2 2 6.486 2 12.017c0 4.242 2.636 7.868 6.357 9.318-.088-.792-.167-2.006.035-2.869.182-.78 1.172-4.968 1.172-4.968s-.299-.598-.299-1.482c0-1.388.805-2.425 1.807-2.425.852 0 1.264.64 1.264 1.406 0 .856-.545 2.136-.827 3.323-.235.994.499 1.805 1.48 1.805 1.776 0 3.141-1.873 3.141-4.577 0-2.393-1.72-4.066-4.175-4.066-2.844 0-4.513 2.133-4.513 4.337 0 .859.331 1.781.744 2.281.082.099.093.186.069.287-.076.315-.245.994-.278 1.132-.044.183-.145.222-.335.134-1.249-.581-2.03-2.407-2.03-3.874 0-3.154 2.292-6.052 6.608-6.052 3.469 0 6.165 2.473 6.165 5.776 0 3.447-2.173 6.22-5.19 6.22-1.013 0-1.966-.527-2.292-1.148l-.623 2.378c-.226.869-.835 1.958-1.244 2.621.937.29 1.931.446 2.962.446 5.531 0 10.017-4.486 10.017-10.017C22.034 6.486 17.548 2 12.017 2z"/>
+              </svg>
+            </a>
+            <!-- Instagram Link -->
+            <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="w-9 h-9 rounded-full bg-cream/10 hover:bg-terracotta flex items-center justify-center transition-colors" aria-label="Instagram">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Quick Links -->
+        <div>
+          <h4 class="text-xs uppercase tracking-[0.2em] text-gold font-semibold mb-4">Explore</h4>
+          <ul class="space-y-2.5 text-sm text-cream/70">
+            <li><a href="#templates" class="hover:text-cream transition-colors">All Templates</a></li>
+            <li><a href="#templates" onclick="filterTemplates('Bundles')" class="hover:text-cream transition-colors">Value Bundles</a></li>
+            <li><a href="#how-it-works" class="hover:text-cream transition-colors">How It Works</a></li>
+            <li><a href="#custom-design" class="hover:text-cream transition-colors">Custom Design</a></li>
+          </ul>
+        </div>
+
+        <!-- Newsletter -->
+        <div>
+          <h4 class="text-xs uppercase tracking-[0.2em] text-gold font-semibold mb-4">Free Template Drops</h4>
+          <p class="text-xs text-cream/70 mb-3">Join creators receiving free Canva slide drops &amp; new launch discounts.</p>
+          <form onsubmit="handleNewsletter(event)" class="flex gap-2">
+            <input
+              type="email"
+              required
+              placeholder="Your email"
+              class="w-full px-3.5 py-2.5 rounded-full bg-cream/10 border border-cream/15 text-xs text-cream placeholder:text-cream/40 focus:outline-none focus:border-gold"
+            />
+            <button type="submit" class="px-4 py-2.5 rounded-full bg-terracotta text-white text-xs font-medium hover:bg-gold hover:text-charcoal transition-colors shrink-0">
+              Join
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-cream/50">
+        <p>&copy; 2026 Grid &amp; Glow Studio. All rights reserved.</p>
+        <p>Designed for modern creators &amp; brands.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       INTERACTIVE PRODUCT PREVIEW MODAL
+  ========================================================== -->
+  <div id="preview-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-charcoal/50 backdrop-blur-sm">
+    <div class="bg-cream rounded-3xl max-w-4xl w-full max-h-[90vh] overflow-y-auto shadow-float border border-charcoal/10 fade-in relative">
+      <button
+        onclick="closePreviewModal()"
+        class="absolute top-4 right-4 z-10 w-9 h-9 rounded-full bg-white border border-charcoal/10 flex items-center justify-center text-charcoal hover:bg-charcoal hover:text-cream transition-colors"
+        aria-label="Close Preview"
+      >
+        ✕
+      </button>
+
+      <div id="preview-modal-content" class="grid md:grid-cols-2">
+        <!-- Populated by JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       SLIDE-OUT SHOPPING CART DRAWER
+  ========================================================== -->
+  <div id="cart-backdrop" onclick="toggleCart(false)" class="fixed inset-0 z-50 hidden bg-charcoal/40 backdrop-blur-[2px]"></div>
+  <aside id="cart-drawer" class="fixed top-0 right-0 z-50 h-full w-full max-w-md bg-cream shadow-float border-l border-charcoal/10 flex flex-col translate-x-full drawer-transition">
+    <!-- Cart Header -->
+    <div class="flex items-center justify-between px-6 py-5 border-b border-charcoal/10">
+      <div>
+        <h3 class="font-serif text-xl font-semibold text-charcoal">Your Cart</h3>
+        <p class="text-xs text-muted">Instant Canva template PDF delivery</p>
+      </div>
+      <button onclick="toggleCart(false)" class="w-8 h-8 rounded-full hover:bg-sand flex items-center justify-center text-charcoal" aria-label="Close Cart">✕</button>
+    </div>
+
+    <!-- Cart Items Container -->
+    <div id="cart-items-container" class="flex-1 overflow-y-auto px-6 py-5 space-y-4">
+      <!-- Populated by JS -->
+    </div>
+
+    <!-- Cart Footer -->
+    <div class="px-6 py-5 border-t border-charcoal/10 bg-white">
+      <div class="flex items-center justify-between mb-2 text-sm">
+        <span class="text-muted">Subtotal</span>
+        <span id="cart-subtotal" class="font-serif text-xl font-semibold text-charcoal">$0</span>
+      </div>
+      <p class="text-[11px] text-muted mb-4">Taxes included • Instant digital download upon checkout.</p>
+      <button
+        id="checkout-btn"
+        onclick="openCheckoutModal()"
+        class="w-full py-3.5 rounded-full bg-charcoal text-cream text-sm font-medium hover:bg-terracotta transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
+      >
+        Proceed to Checkout
+      </button>
+    </div>
+  </aside>
+
+  <!-- =========================================================
+       CHECKOUT / INSTANT PDF DELIVERY SIMULATION MODAL
+  ========================================================== -->
+  <div id="checkout-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-charcoal/55 backdrop-blur-sm">
+    <div class="bg-cream rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-float border border-charcoal/10 fade-in relative">
+      <button onclick="closeCheckoutModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-white border border-charcoal/10 flex items-center justify-center text-charcoal">✕</button>
+
+      <!-- Step A: Checkout Form -->
+      <div id="checkout-form-view">
+        <span class="text-xs uppercase tracking-[0.2em] text-sage font-semibold">Express Checkout</span>
+        <h3 class="font-serif text-2xl font-semibold text-charcoal mt-1 mb-5">Get Instant Access</h3>
+        <form onsubmit="completeDemoOrder(event)" class="space-y-4">
+          <div>
+            <label class="block text-xs font-medium text-charcoal mb-1.5">Full Name</label>
+            <input type="text" required placeholder="e.g., Priya Sharma" class="w-full px-4 py-2.5 rounded-xl border border-charcoal/15 bg-white text-sm focus:outline-none focus:border-terracotta" />
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-charcoal mb-1.5">Email Address (for PDF delivery)</label>
+            <input id="checkout-email" type="email" required placeholder="you@brand.com" class="w-full px-4 py-2.5 rounded-xl border border-charcoal/15 bg-white text-sm focus:outline-none focus:border-terracotta" />
+          </div>
+          <div class="bg-sand/70 rounded-xl p-4 flex items-center justify-between text-sm">
+            <span class="text-muted">Order Total</span>
+            <span id="checkout-total" class="font-serif text-lg font-semibold text-charcoal">$0</span>
+          </div>
+          <button type="submit" class="w-full py-3.5 rounded-full bg-charcoal text-cream text-sm font-medium hover:bg-terracotta transition-colors">
+            Complete Order &amp; Unlock PDF
+          </button>
+        </form>
+      </div>
+
+      <!-- Step B: Instant Delivery Confirmation -->
+      <div id="checkout-success-view" class="hidden text-center py-4">
+        <div class="w-14 h-14 rounded-full bg-sage-light text-sage flex items-center justify-center text-2xl mx-auto mb-4">✓</div>
+        <h3 class="font-serif text-2xl font-semibold text-charcoal mb-2">Your Templates Are Ready!</h3>
+        <p class="text-sm text-muted mb-6">
+          We've also sent a copy to <span id="confirmed-email" class="font-medium text-charcoal"></span>. Click below to simulate opening your Access PDF &amp; Canva links.
+        </p>
+        <div class="bg-white rounded-2xl border border-charcoal/10 p-4 mb-6 text-left space-y-2">
+          <p class="text-xs font-semibold uppercase tracking-wider text-muted">Instant Access Links</p>
+          <a href="https://www.canva.com/" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-3 rounded-xl bg-sage-light/60 hover:bg-sage-light text-sm font-medium text-charcoal transition-colors">
+            <span>📄 Access_Guide_GridAndGlow.pdf</span>
+            <span class="text-sage">Open →</span>
+          </a>
+        </div>
+        <button onclick="closeCheckoutModal()" class="w-full py-3 rounded-full border border-charcoal/20 text-sm font-medium hover:bg-sand transition-colors">
+          Back to Storefront
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       CUSTOM DESIGN INQUIRY MODAL
+  ========================================================== -->
+  <div id="inquiry-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-charcoal/55 backdrop-blur-sm">
+    <div class="bg-cream rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-float border border-charcoal/10 fade-in relative">
+      <button onclick="toggleInquiryModal(false)" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-white border border-charcoal/10 flex items-center justify-center text-charcoal">✕</button>
+
+      <div id="inquiry-form-wrap">
+        <span class="text-xs uppercase tracking-[0.2em] text-terracotta font-semibold">Custom Studio</span>
+        <h3 class="font-serif text-2xl font-semibold text-charcoal mt-1 mb-2">Request Bespoke Templates</h3>
+        <p class="text-sm text-muted mb-5">Tell us about your brand and we’ll reply within 24 hours with a custom proposal.</p>
+
+        <form onsubmit="submitInquiry(event)" class="space-y-4">
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-medium text-charcoal mb-1.5">Your Name</label>
+              <input type="text" required placeholder="Alex Morgan" class="w-full px-3.5 py-2.5 rounded-xl border border-charcoal/15 bg-white text-sm focus:outline-none focus:border-terracotta" />
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-charcoal mb-1.5">Email</label>
+              <input type="email" required placeholder="alex@brand.com" class="w-full px-3.5 py-2.5 rounded-xl border border-charcoal/15 bg-white text-sm focus:outline-none focus:border-terracotta" />
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-charcoal mb-1.5">Brand / Instagram Handle</label>
+            <input type="text" placeholder="@yourbrand" class="w-full px-3.5 py-2.5 rounded-xl border border-charcoal/15 bg-white text-sm focus:outline-none focus:border-terracotta" />
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-charcoal mb-1.5">What templates do you need?</label>
+            <textarea rows="3" required placeholder="e.g., 20 Instagram carousels + 10 story templates in a neutral aesthetic..." class="w-full px-3.5 py-2.5 rounded-xl border border-charcoal/15 bg-white text-sm focus:outline-none focus:border-terracotta resize-none"></textarea>
+          </div>
+          <button type="submit" class="w-full py-3.5 rounded-full bg-charcoal text-cream text-sm font-medium hover:bg-terracotta transition-colors">
+            Send Inquiry
+          </button>
+        </form>
+      </div>
+
+      <div id="inquiry-success-wrap" class="hidden text-center py-6">
+        <div class="w-14 h-14 rounded-full bg-sage-light text-sage flex items-center justify-center text-2xl mx-auto mb-4">✓</div>
+        <h3 class="font-serif text-2xl font-semibold text-charcoal mb-2">Inquiry Received!</h3>
+        <p class="text-sm text-muted mb-6">Thank you for reaching out to Grid &amp; Glow Studio. We'll be in touch within 24 hours.</p>
+        <button onclick="toggleInquiryModal(false)" class="px-8 py-3 rounded-full bg-charcoal text-cream text-sm font-medium">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       TOAST NOTIFICATION (NO ALERT() USED)
+  ========================================================== -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[60] hidden items-center gap-2.5 px-5 py-3 rounded-full bg-charcoal text-cream text-sm shadow-float">
+    <span class="text-gold">✓</span>
+    <span id="toast-message">Added to cart</span>
+  </div>
+
+  <!-- =========================================================
+       APPLICATION JAVASCRIPT
+  ========================================================== -->
+  <script>
+    // 1. Product Catalog Data
+    const products = [
+      {
+        id: 'carousel-starter-30',
+        title: '30 Aesthetic Instagram Carousel & Post Kit',
+        category: 'Instagram Carousels',
+        slides: '30 Templates (1080×1350)',
+        price: 15,
+        badge: 'Bestseller',
+        bgClass: 'bg-[#F6EAE4]',
+        accentText: 'text-terracotta',
+        mockupTag: 'Carousel Kit',
+        mockupHeading: '5 Mistakes Killing Your Reach',
+        mockupSub: 'Educational & promotional frameworks designed to boost saves and shares.',
+        description: 'Our signature editorial carousel pack built for coaches, freelancers, and creators who want a cohesive, authoritative Instagram feed without starting from scratch.',
+        includes: [
+          '5 seamless multi-slide educational carousels (25 slides)',
+          '5 standalone quote & call-to-action post layouts',
+          '100% editable in Canva Free & Pro',
+          'Instant PDF guide with direct Template Link'
+        ]
+      },
+      {
+        id: 'minimal-story-kit-50',
+        title: 'Minimalist Instagram Story & Highlight Kit',
+        category: 'Story Kits',
+        slides: '50 Templates (1080×1920)',
+        price: 19,
+        badge: 'Popular',
+        bgClass: 'bg-[#E9EFE8]',
+        accentText: 'text-sage',
+        mockupTag: 'Story Kit',
+        mockupHeading: 'Behind the Brand • Daily Drop',
+        mockupSub: 'Polls, Q&As, product launches, and aesthetic highlight covers.',
+        description: 'Keep your audience engaged every single day with effortless Instagram Story layouts tailored for product drops, testimonials, and authentic connection.',
+        includes: [
+          '35 interactive story templates (polls, quizzes, links)',
+          '15 minimalist brand highlight covers',
+          'Drag-and-drop photo frames for quick swaps',
+          'Works seamlessly on mobile & desktop Canva'
+        ]
+      },
+      {
+        id: 'pinterest-growth-pack-40',
+        title: 'High-Converting Pinterest Pin Template Pack',
+        category: 'Pinterest Pins',
+        slides: '40 Templates (1000×1500)',
+        price: 17,
+        badge: 'SEO Ready',
+        bgClass: 'bg-[#EFECE4]',
+        accentText: 'text-[#8C6D3F]',
+        mockupTag: 'Pinterest Pack',
+        mockupHeading: 'Drive Daily Traffic With Pins',
+        mockupSub: 'Bold, scroll-stopping vertical pins designed for clicks and saves.',
+        description: 'Turn Pinterest into your #1 free traffic engine. These vertical pin layouts feature clear hierarchy and high-contrast typography engineered for clicks.',
+        includes: [
+          '25 editorial blog & product promo pin templates',
+          '15 collage & multi-photo showcase pin layouts',
+          'Built in optimal 2:3 vertical Pinterest ratio',
+          'Instant PDF Access Guide included'
+        ]
+      },
+      {
+        id: 'ultimate-brand-bundle-120',
+        title: 'The Complete Brand Starter Bundle',
+        category: 'Bundles',
+        slides: '120 Templates • All Formats',
+        price: 39,
+        comparePrice: 65,
+        badge: 'Save 40%',
+        bgClass: 'bg-[#1A1A1A] text-cream',
+        accentText: 'text-gold',
+        darkMockup: true,
+        mockupTag: 'Mega Bundle',
+        mockupHeading: 'Posts, Stories & Pinterest Pins',
+        mockupSub: 'Everything you need to launch a cohesive visual brand in one weekend.',
+        description: 'Our all-in-one powerhouse kit combining our top-selling Instagram Carousels, Story Kits, and Pinterest Pin packs at a 40% bundle discount.',
+        includes: [
+          '30 Instagram Carousel & Educational Post slides',
+          '50 Instagram Story & Highlight Cover layouts',
+          '40 High-Converting Pinterest Pin templates',
+          'Free bonus: Brand Color & Font Pairing Guide'
+        ]
+      },
+      {
+        id: 'coaching-carousel-suite-25',
+        title: 'Editorial Coaching & Creator Carousel Suite',
+        category: 'Instagram Carousels',
+        slides: '25 Templates (1080×1350)',
+        price: 19,
+        badge: 'New',
+        bgClass: 'bg-[#EFE7E1]',
+        accentText: 'text-terracotta',
+        mockupTag: 'Creator Suite',
+        mockupHeading: 'Turn Followers Into Clients',
+        mockupSub: 'Step-by-step frameworks, client wins, and offer breakdown slides.',
+        description: 'Sophisticated serif-led carousel layouts created specifically for educators, business coaches, and service providers looking to convert readers into clients.',
+        includes: [
+          '4 complete storytelling carousel frameworks',
+          'Client testimonial & case study spotlight slides',
+          'Strong conversion-focused final CTA slides',
+          'Canva Free & Pro compatible'
+        ]
+      },
+      {
+        id: 'aesthetic-launch-bundle-60',
+        title: 'Product Launch Social Media Bundle',
+        category: 'Bundles',
+        slides: '60 Templates • Posts + Stories',
+        price: 29,
+        comparePrice: 42,
+        badge: 'Bundle',
+        bgClass: 'bg-[#E8ECE9]',
+        accentText: 'text-sage',
+        mockupTag: 'Launch Kit',
+        mockupHeading: 'Countdowns, Teasers & Promos',
+        mockupSub: 'Plan a polished, stress-free digital product or course launch.',
+        description: 'Take the guesswork out of launching your next offer with coordinated countdown stories, teaser carousels, FAQ slides, and promo graphics.',
+        includes: [
+          '25 Launch Announcement & Feature Posts',
+          '25 Countdown, Waitlist & FAQ Story slides',
+          '10 Matching Pinterest Promo Pins',
+          'Instant PDF Access with direct Canva link'
+        ]
+      }
+    ];
+
+    const categories = ['All', 'Instagram Carousels', 'Story Kits', 'Pinterest Pins', 'Bundles'];
+    let activeCategory = 'All';
+    let cart = [];
+
+    // 2. Render Filter Pills
+    function renderFilters() {
+      const container = document.getElementById('filter-pills');
+      container.innerHTML = categories.map(cat => {
+        const isActive = cat === activeCategory;
+        return `
+          <button
+            onclick="filterTemplates('${cat}')"
+            class="px-5 py-2.5 rounded-full text-sm font-medium whitespace-nowrap transition-all border ${
+              isActive
+                ? 'bg-charcoal text-cream border-charcoal shadow-sm'
+                : 'bg-white text-charcoal/80 border-charcoal/15 hover:border-charcoal'
+            }"
+          >
+            ${cat}
+          </button>
+        `;
+      }).join('');
+    }
+
+    // 3. Filter & Render Product Grid
+    function filterTemplates(category) {
+      activeCategory = category;
+      renderFilters();
+      renderProducts();
+    }
+
+    function renderProducts() {
+      const grid = document.getElementById('product-grid');
+      const filtered = activeCategory === 'All'
+        ? products
+        : products.filter(p => p.category === activeCategory);
+
+      grid.innerHTML = filtered.map(product => {
+        const textMain = product.darkMockup ? 'text-cream' : 'text-charcoal';
+        const textMuted = product.darkMockup ? 'text-cream/70' : 'text-muted';
+        const cardLine = product.darkMockup ? 'border-cream/15' : 'border-charcoal/10';
+
+        return `
+          <article class="bg-white rounded-3xl border border-charcoal/8 overflow-hidden shadow-card hover:shadow-soft transition-all duration-300 flex flex-col fade-in group">
+            <!-- CSS-Styled Visual Mockup Preview -->
+            <div
+              onclick="openPreviewModal('${product.id}')"
+              class="relative aspect-[4/3] ${product.bgClass} p-6 flex flex-col justify-between cursor-pointer overflow-hidden mockup-grid-bg"
+            >
+              <div class="flex items-center justify-between">
+                <span class="px-3 py-1 rounded-full text-[10px] font-semibold uppercase tracking-wider ${product.darkMockup ? 'bg-cream/15 text-gold' : 'bg-white/90 text-charcoal shadow-sm'}">
+                  ${product.badge}
+                </span>
+                <span class="text-[11px] font-medium ${textMuted}">Canva Free/Pro</span>
+              </div>
+
+              <!-- Inner Mini Slide Card -->
+              <div class="my-auto mx-auto w-[85%] rounded-xl ${product.darkMockup ? 'bg-white/10 backdrop-blur-sm border border-cream/15' : 'bg-white border border-charcoal/8 shadow-md'} p-4 text-center transform group-hover:-translate-y-1 transition-transform duration-300">
+                <p class="text-[9px] uppercase tracking-[0.22em] font-semibold ${product.accentText} mb-1.5">${product.mockupTag}</p>
+                <h4 class="font-serif text-lg leading-snug ${textMain} mb-1.5">${product.mockupHeading}</h4>
+                <p class="text-[10px] ${textMuted} line-clamp-2">${product.mockupSub}</p>
+              </div>
+
+              <div class="flex items-center justify-between pt-2 border-t ${cardLine} text-[10px] ${textMuted}">
+                <span>${product.slides}</span>
+                <span class="font-medium ${textMain} underline underline-offset-2">Quick Preview</span>
+              </div>
+            </div>
+
+            <!-- Card Body -->
+            <div class="p-6 flex flex-col flex-1 justify-between">
+              <div>
+                <p class="text-[11px] uppercase tracking-[0.15em] text-muted mb-1">${product.category}</p>
+                <h3 class="font-serif text-xl font-semibold text-charcoal leading-snug mb-2">${product.title}</h3>
+                <p class="text-xs text-muted mb-4">${product.slides}</p>
+              </div>
+
+              <div class="pt-4 border-t border-charcoal/8 flex items-center justify-between gap-3">
+                <div class="flex items-baseline gap-2">
+                  <span class="font-serif text-2xl font-semibold text-charcoal">$${product.price}</span>
+                  ${product.comparePrice ? `<span class="text-xs text-muted line-through">$${product.comparePrice}</span>` : ''}
+                </div>
+
+                <div class="flex items-center gap-2">
+                  <button
+                    onclick="openPreviewModal('${product.id}')"
+                    class="px-3.5 py-2.5 rounded-full border border-charcoal/15 text-xs font-medium text-charcoal hover:border-charcoal transition-colors"
+                  >
+                    Preview
+                  </button>
+                  <button
+                    onclick="addToCart('${product.id}')"
+                    class="px-4 py-2.5 rounded-full bg-charcoal text-cream text-xs font-medium hover:bg-terracotta transition-colors"
+                  >
+                    Add to Cart
+                  </button>
+                </div>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    // 4. Interactive Product Preview Modal
+    function openPreviewModal(productId) {
+      const product = products.find(p => p.id === productId);
+      if (!product) return;
+
+      const modal = document.getElementById('preview-modal');
+      const content = document.getElementById('preview-modal-content');
+      const textMain = product.darkMockup ? 'text-cream' : 'text-charcoal';
+      const textMuted = product.darkMockup ? 'text-cream/70' : 'text-muted';
+
+      content.innerHTML = `
+        <div class="${product.bgClass} p-8 sm:p-10 flex flex-col justify-between min-h-[300px] mockup-grid-bg rounded-t-3xl md:rounded-l-3xl md:rounded-tr-none">
+          <div class="flex items-center justify-between">
+            <span class="px-3 py-1 rounded-full text-[11px] font-semibold uppercase tracking-wider bg-white/90 text-charcoal shadow-sm">${product.badge}</span>
+            <span class="text-xs font-medium ${textMuted}">${product.slides}</span>
+          </div>
+
+          <div class="my-8 rounded-2xl ${product.darkMockup ? 'bg-white/10 border border-cream/20' : 'bg-white border border-charcoal/10 shadow-float'} p-6 text-center">
+            <p class="text-[10px] uppercase tracking-[0.25em] font-semibold ${product.accentText} mb-2">${product.mockupTag}</p>
+            <h3 class="font-serif text-2xl sm:text-3xl leading-tight ${textMain} mb-3">${product.mockupHeading}</h3>
+            <p class="text-xs sm:text-sm ${textMuted}">${product.mockupSub}</p>
+          </div>
+
+          <p class="text-[11px] ${textMuted} text-center">Instant PDF download containing your editable Canva link</p>
+        </div>
+
+        <div class="p-6 sm:p-10 flex flex-col justify-between">
+          <div>
+            <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-sage-light text-sage text-xs font-medium mb-3">
+              <span>✓</span> Canva Free &amp; Pro Compatible
+            </div>
+            <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-charcoal mb-3">${product.title}</h2>
+            <p class="text-sm text-muted leading-relaxed mb-5">${product.description}</p>
+
+            <h4 class="text-xs uppercase tracking-[0.15em] font-semibold text-charcoal mb-3">What's Included:</h4>
+            <ul class="space-y-2 mb-6">
+              ${product.includes.map(item => `
+                <li class="flex items-start gap-2.5 text-sm text-charcoal/85">
+                  <span class="text-terracotta font-bold mt-0.5">•</span>
+                  <span>${item}</span>
+                </li>
+              `).join('')}
+            </ul>
+          </div>
+
+          <div class="pt-5 border-t border-charcoal/10 flex items-center justify-between gap-4">
+            <div>
+              <span class="text-xs text-muted block">Price</span>
+              <span class="font-serif text-3xl font-semibold text-charcoal">$${product.price}</span>
+              ${product.comparePrice ? `<span class="text-sm text-muted line-through ml-2">$${product.comparePrice}</span>` : ''}
+            </div>
+            <button
+              onclick="addToCart('${product.id}'); closePreviewModal();"
+              class="flex-1 py-3.5 px-6 rounded-full bg-charcoal text-cream text-sm font-medium hover:bg-terracotta transition-colors shadow-soft"
+            >
+              Add to Cart
+            </button>
+          </div>
+        </div>
+      `;
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closePreviewModal() {
+      const modal = document.getElementById('preview-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    // 5. Shopping Cart Logic
+    function addToCart(productId) {
+      const product = products.find(p => p.id === productId);
+      if (!product) return;
+
+      const existing = cart.find(item => item.id === productId);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({ ...product, qty: 1 });
+      }
+      updateCartUI();
+      showToast(`Added "${product.title}" to cart`);
+    }
+
+    function updateQty(productId, delta) {
+      const item = cart.find(i => i.id === productId);
+      if (!item) return;
+      item.qty += delta;
+      if (item.qty <= 0) {
+        cart = cart.filter(i => i.id !== productId);
+      }
+      updateCartUI();
+    }
+
+    function removeFromCart(productId) {
+      cart = cart.filter(i => i.id !== productId);
+      updateCartUI();
+    }
+
+    function getCartSubtotal() {
+      return cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+    }
+
+    function updateCartUI() {
+      const badge = document.getElementById('cart-count-badge');
+      const container = document.getElementById('cart-items-container');
+      const subtotalEl = document.getElementById('cart-subtotal');
+      const checkoutBtn = document.getElementById('checkout-btn');
+
+      const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
+      const subtotal = getCartSubtotal();
+
+      badge.textContent = totalQty;
+      subtotalEl.textContent = `$${subtotal}`;
+      checkoutBtn.disabled = cart.length === 0;
+
+      if (cart.length === 0) {
+        container.innerHTML = `
+          <div class="text-center py-16 px-4">
+            <div class="w-12 h-12 rounded-full bg-sand mx-auto mb-3 flex items-center justify-center text-muted text-xl">🛍</div>
+            <p class="font-serif text-lg text-charcoal mb-1">Your cart is empty</p>
+            <p class="text-xs text-muted mb-5">Browse our editable Canva kits to get started.</p>
+            <button onclick="toggleCart(false)" class="px-6 py-2.5 rounded-full bg-charcoal text-cream text-xs font-medium">Explore Templates</button>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = cart.map(item => `
+        <div class="flex gap-3.5 bg-white p-3.5 rounded-2xl border border-charcoal/8">
+          <div class="w-16 h-16 rounded-xl ${item.bgClass} flex items-center justify-center shrink-0 text-[9px] font-semibold uppercase tracking-wider text-center p-1">
+            <span class="${item.darkMockup ? 'text-gold' : 'text-charcoal/70'}">${item.mockupTag}</span>
+          </div>
+          <div class="flex-1 min-w-0">
+            <h4 class="text-sm font-medium text-charcoal truncate">${item.title}</h4>
+            <p class="text-xs text-muted mb-2">$${item.price} each</p>
+            <div class="flex items-center justify-between">
+              <div class="inline-flex items-center rounded-full border border-charcoal/15 bg-cream">
+                <button onclick="updateQty('${item.id}', -1)" class="w-6 h-6 text-xs text-charcoal hover:text-terracotta">−</button>
+                <span class="px-2 text-xs font-medium">${item.qty}</span>
+                <button onclick="updateQty('${item.id}', 1)" class="w-6 h-6 text-xs text-charcoal hover:text-terracotta">+</button>
+              </div>
+              <button onclick="removeFromCart('${item.id}')" class="text-[11px] text-muted hover:text-terracotta underline">Remove</button>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function toggleCart(open) {
+      const drawer = document.getElementById('cart-drawer');
+      const backdrop = document.getElementById('cart-backdrop');
+      if (open) {
+        backdrop.classList.remove('hidden');
+        drawer.classList.remove('translate-x-full');
+        document.body.style.overflow = 'hidden';
+      } else {
+        backdrop.classList.add('hidden');
+        drawer.classList.add('translate-x-full');
+        document.body.style.overflow = '';
+      }
+    }
+
+    // 6. Checkout Modal Logic
+    function openCheckoutModal() {
+      toggleCart(false);
+      document.getElementById('checkout-total').textContent = `$${getCartSubtotal()}`;
+      document.getElementById('checkout-form-view').classList.remove('hidden');
+      document.getElementById('checkout-success-view').classList.add('hidden');
+
+      const modal = document.getElementById('checkout-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeCheckoutModal() {
+      const modal = document.getElementById('checkout-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    function completeDemoOrder(e) {
+      e.preventDefault();
+      const email = document.getElementById('checkout-email').value;
+      document.getElementById('confirmed-email').textContent = email;
+      document.getElementById('checkout-form-view').classList.add('hidden');
+      document.getElementById('checkout-success-view').classList.remove('hidden');
+      cart = [];
+      updateCartUI();
+    }
+
+    // 7. Custom Design Inquiry Modal
+    function toggleInquiryModal(open) {
+      const modal = document.getElementById('inquiry-modal');
+      if (open) {
+        document.getElementById('inquiry-form-wrap').classList.remove('hidden');
+        document.getElementById('inquiry-success-wrap').classList.add('hidden');
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+        document.body.style.overflow = 'hidden';
+      } else {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+        document.body.style.overflow = '';
+      }
+    }
+
+    function submitInquiry(e) {
+      e.preventDefault();
+      document.getElementById('inquiry-form-wrap').classList.add('hidden');
+      document.getElementById('inquiry-success-wrap').classList.remove('hidden');
+    }
+
+    // 8. Mobile Menu, Newsletter & Toast Helper
+    function toggleMobileMenu() {
+      document.getElementById('mobile-menu').classList.toggle('hidden');
+    }
+
+    function handleNewsletter(e) {
+      e.preventDefault();
+      e.target.reset();
+      showToast('Subscribed! Welcome to Grid & Glow Studio');
+    }
+
+    let toastTimer;
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-message').textContent = message;
+      toast.classList.remove('hidden');
+      toast.classList.add('flex');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+        toast.classList.remove('flex');
+      }, 2600);
+    }
+
+    // Initialize Storefront
+    window.addEventListener('DOMContentLoaded', () => {
+      renderFilters();
+      renderProducts();
+      updateCartUI();
+    });
+  </script>
+</body>
+</html>
